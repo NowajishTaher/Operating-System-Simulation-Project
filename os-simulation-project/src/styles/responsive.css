@@ -1,0 +1,102 @@
+/* ==========================================================================
+   responsive.css — tablet and phone layouts (loaded after components.css)
+   Desktop (> 1024px): fixed sidebar.   Tablet (≤ 1024px): sidebar becomes a drawer.
+   Phone (≤ 720px): single-column content, stacked process editor.
+   ========================================================================== */
+
+/* ---- Large desktop: slightly wider side-by-side layouts keep working ---- */
+@media (max-width: 1200px) {
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---- Tablet and below: sidebar becomes a slide-in drawer ---- */
+@media (max-width: 1024px) {
+  .navbar { padding: 0 var(--sp-4); }
+  .navbar-menu { display: inline-flex; }
+
+  .sidebar {
+    width: min(86vw, 310px);
+    transform: translateX(-102%);
+    transition: transform 0.25s ease;
+  }
+  .sidebar.open {
+    transform: none;
+    box-shadow: var(--shadow);
+  }
+  .sidebar-overlay { display: block; }
+
+  .app-main {
+    margin-left: 0;
+    padding: calc(var(--navbar-height) + var(--sp-5)) var(--sp-5) var(--sp-6);
+  }
+
+  .grid-2 { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---- Phone ---- */
+@media (max-width: 720px) {
+  :root {
+    --fs-xl: 1.4rem;
+    --fs-2xl: 1.75rem;
+  }
+
+  .app-main { padding: calc(var(--navbar-height) + var(--sp-4)) var(--sp-3) var(--sp-6); }
+  .navbar-section { display: none; }
+  .brand-name { font-size: var(--fs-md); }
+
+  .grid-2,
+  .grid-3 { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+
+  .panel { padding: var(--sp-4); border-radius: var(--radius); }
+  .page-header { margin-bottom: var(--sp-5); padding-bottom: var(--sp-4); }
+
+  .algo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .algo-card { padding: var(--sp-3); }
+  .algo-card-desc { display: none; }
+
+  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-value { font-size: var(--fs-lg); }
+
+  /* Process editor: each process becomes a small card with visible field labels */
+  .editor-head { display: none; }
+  .editor-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) 38px;
+    padding: var(--sp-3);
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .editor-cell::before {
+    display: block;
+    margin-bottom: 2px;
+    content: attr(data-label);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .editor-row .btn-icon { grid-column: 3; grid-row: 1; align-self: start; }
+
+  .form-actions .btn { flex: 1 1 140px; }
+
+  .mem-row { grid-template-columns: 70px minmax(0, 1fr); }
+  .frames-table .row-head { min-width: 74px; }
+}
+
+/* ---- Small phones ---- */
+@media (max-width: 420px) {
+  .algo-grid { grid-template-columns: minmax(0, 1fr); }
+  .controls .btn { flex: 1 1 auto; }
+}
+
+/* ---- Page replacement: the wide field spans one column on small screens ---- */
+@media (max-width: 720px) {
+  .field-wide { grid-column: auto; }
+  .step-list li { flex-direction: column; gap: var(--sp-1); }
+}
+
+/* ---- Banker's: stack the Allocation and Max tables on narrow screens ---- */
+@media (max-width: 720px) {
+  .matrix-row { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+}
